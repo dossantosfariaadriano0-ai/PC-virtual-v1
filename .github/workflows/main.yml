@@ -88,6 +88,7 @@ jobs:
               Start-Sleep -Seconds 5
               $retries++
           }
+          
           - name: Establish WinFone Connection
            run: |
           # Bring up Winfone with the provided auth key and set a unique hostname
