@@ -77,7 +77,7 @@ jobs:
       - name: Establish Tailscale Connection
         run: |
           # Bring up Tailscale with the provided auth key and set a unique hostname
-          & "$env:ProgramFiles\Tailscale\tailscale.exe" up --authkey=${{ secrets.TAILSCALE_AUTH_KEY }} --hostname=HARLOWS-DESKTOP-$env:
+          & "$env:ProgramFiles\Tailscale\tailscale.exe" up --authkey=${{ secrets.TAILSCALE_AUTH_KEY }} --hostname=HARLOWS-DESKTOP-WINFONE$env:GITHUB_RUN_ID
           
           # Wait for Tailscale to assign an IP
           $tsIP = $null
@@ -117,6 +117,11 @@ jobs:
           # Keep runner active indefinitely (or until manually cancelled)
           while ($true) {
               Write-Host "[$(Get-Date)] RDP Active - Use Ctrl+C in workflow to terminate"
-              Start-Sleep -Seconds 900
+              Start-Sleep -Seconds 90s
+              
+       - name: Maintain Connection
+       run: |
+        Write-Host "Complete Windows Server 2025 By Winfone"
+        $tsUrl = "https://youtube.com/c/winfone11"
           }
           
