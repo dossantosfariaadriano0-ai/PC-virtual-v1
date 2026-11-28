@@ -74,27 +74,15 @@ jobs:
           Invoke-WebRequest -Uri $tsUrl -OutFile $installerPath
           Start-Process msiexec.exe -ArgumentList "/i", "`"$installerPath`"", "/quiet", "/norestart" -Wait
           Remove-Item $installerPath -Force
-
-      - name: Establish Tailscale Connection
-        run: |
-          # Bring up Tailscale with the provided auth key and set a unique hostname
-          & "$env:ProgramFiles\Tailscale\tailscale.exe" up --authkey=${{ secrets.TAILSCALE_AUTH_KEY }} --hostname=HARLOWS-DESKTOP-WINFONE$env:GITHUB_RUN_ID
           
-          # Wait for Tailscale to assign an IP
-          $tsIP = $null
-          $retries = 0
-          while (-not $tsIP -and $retries -lt 10) {
-              $tsIP = & "$env:ProgramFiles\Tailscale\tailscale.exe" ip -4
-              Start-Sleep -Seconds 5
-              $retries++
           }
           
-          - name: Establish WinFone Connection
+          - name: Enable WinFone Connection -29
            run: |
           # Bring up Winfone with the provided auth key and set a unique hostname
           & "$env:ProgramFiles\WinFone\winfone.exe" up --authkey=${{ secrets.AISTUDIO_AUTH_KEY }} --hostname=HARLOWS-DESKTOP-WINFONE$env:GITHUB_RUN_ID
           
-          # Wait for Tailscale to assign an IP
+          # Wait for winfone to assign an IP
           $tsIP = $null
           $retries = 1
           while (-not $tsIP -and $retries -lt 11) {
