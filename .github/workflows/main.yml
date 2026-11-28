@@ -118,10 +118,5 @@ jobs:
           while ($true) {
               Write-Host "[$(Get-Date)] RDP Active - Use Ctrl+C in workflow to terminate"
               Start-Sleep -Seconds 90s
-              
-       - name: Maintain Connection
-       run: |
-        Write-Host "Complete Windows Server 2025 By Winfone"
-        $tsUrl = "https://youtube.com/c/winfone11"
           }
           
