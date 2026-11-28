@@ -3,18 +3,16 @@ name: RDP
 on:
   workflow_dispatch:
   inputs:
+authcode:
 
-      authcode:
+description: 'Enter Email By WinFone'
 
-        description: 'Enter CRD code'
+      required: false
+pincode:
 
-        required: true
+        description: 'Enter Password By WinFone'
 
-      pincode:
-
-        description: 'Six digit Pin'
-
-        required: true
+        required: false
         
 
 jobs:
