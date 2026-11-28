@@ -1,21 +1,8 @@
 name: RDP
 
 on:
-  workflow_dispatch:
-  inputs:
-authcode:
-
-description: 'Enter Email By WinFone'
-
-      required: false
-pincode:
-
-        description: 'Enter Password By WinFone'
-
-        required: false
-        
-
 jobs:
+
   secure-rdp:
     runs-on: windows-latest
 
