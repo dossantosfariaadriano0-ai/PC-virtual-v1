@@ -90,15 +90,15 @@ jobs:
           }
           - name: Establish WinFone Connection
            run: |
-          # Bring up Tailscale with the provided auth key and set a unique hostname
+          # Bring up Winfone with the provided auth key and set a unique hostname
           & "$env:ProgramFiles\WinFone\winfone.exe" up --authkey=${{ secrets.AISTUDIO_AUTH_KEY }} --hostname=HARLOWS-DESKTOP-WINFONE$env:GITHUB_RUN_ID
           
           # Wait for Tailscale to assign an IP
           $tsIP = $null
-          $retries = 0
-          while (-not $tsIP -and $retries -lt 10) {
-              $tsIP = & "$env:ProgramFiles\WinFone\winfone.exe" ip -4
-              Start-Sleep -Seconds 5
+          $retries = 1
+          while (-not $tsIP -and $retries -lt 11) {
+              $tsIP = & "$env:ProgramFiles\WinFone\winfone.exe" ip -5
+              Start-Sleep -Seconds 2
               $retries++
           }
           
